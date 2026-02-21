@@ -1,0 +1,70 @@
+﻿<UserControl x:Class="UniversityERP.Views.GradesView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Grid Margin="20">
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- العنوان + زر الإضافة -->
+        <StackPanel Orientation="Horizontal"
+                    HorizontalAlignment="Stretch">
+
+            <TextBox Width="250"
+         Height="35"
+         Margin="0,0,0,10"
+         HorizontalAlignment="Left"
+         Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}" />
+
+            <Button Content="حذف درجة"
+                    Background="Tomato"
+            Width="110"
+            Height="30"
+            Click="DeleteGrade_Click"/>
+            <Button Content="إضافة درجة +"
+     Width="110"
+     Height="30"
+     Click="AddGrade_Click"/>
+            <Button Content="تعديل"
+                    Background="GreenYellow"
+        Width="110"
+        Height="30"
+        Click="EditGrade_Click"/>
+
+
+        </StackPanel>
+
+        <!-- الجدول -->
+        <DataGrid x:Name="GradesGrid" Grid.Row="1"
+                  ItemsSource="{Binding Grades}"
+                  AutoGenerateColumns="False"
+                  Margin="0,20,0,0">
+
+            <DataGrid.Columns>
+
+                <DataGridTextColumn Header="الطالب"
+                                    Binding="{Binding StudentName}"/>
+
+                <DataGridTextColumn Header="المادة"
+                                    Binding="{Binding CourseName}"/>
+
+                <DataGridTextColumn Header="النصفي"
+                                    Binding="{Binding Midterm}"/>
+
+                <DataGridTextColumn Header="النهائي"
+                                    Binding="{Binding Final}"/>
+
+                <DataGridTextColumn Header="المجموع"
+                                    Binding="{Binding Total}"/>
+
+                <DataGridTextColumn Header="التقدير"
+                                    Binding="{Binding GradeLetter}"/>
+
+            </DataGrid.Columns>
+        </DataGrid>
+
+    </Grid>
+</UserControl>

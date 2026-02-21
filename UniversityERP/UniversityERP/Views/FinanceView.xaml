@@ -1,0 +1,101 @@
+﻿<UserControl x:Class="UniversityERP.Views.FinanceView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="clr-namespace:UniversityERP.ViewModels"
+             mc:Ignorable="d"
+             FlowDirection="RightToLeft">
+
+    <!-- ربط الـ ViewModel -->
+    <UserControl.DataContext>
+        <vm:FinanceViewModel/>
+    </UserControl.DataContext>
+
+    <!-- المحتوى -->
+    <Grid Margin="30">
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- العنوان -->
+        <TextBlock Text="النظام المالي"
+                   FontSize="24"
+                   FontWeight="Bold"
+                   Margin="0,0,0,20"/>
+
+        <!-- البطاقات -->
+        <UniformGrid Grid.Row="1" Columns="3" Margin="0,0,0,20">
+
+            <Border Background="#1FA97C"
+                    CornerRadius="12"
+                    Margin="10"
+                    Padding="20">
+                <StackPanel>
+                    <TextBlock Text="💳"/>
+                    <TextBlock Text="إجمالي الرسوم"
+                               Foreground="White"
+                               Margin="0,10,0,0"/>
+                    <TextBlock Text="3,000,000"
+                               Foreground="White"
+                               FontSize="22"
+                               FontWeight="Bold"/>
+                </StackPanel>
+            </Border>
+
+            <Border Background="#F39C12"
+                    CornerRadius="12"
+                    Margin="10"
+                    Padding="20">
+                <StackPanel>
+                    <TextBlock Text="✔️"/>
+                    <TextBlock Text="المدفوع"
+                               Foreground="White"
+                               Margin="0,10,0,0"/>
+                    <TextBlock Text="2,200,000"
+                               Foreground="White"
+                               FontSize="22"
+                               FontWeight="Bold"/>
+                </StackPanel>
+            </Border>
+
+            <Border Background="#E74C3C"
+                    CornerRadius="12"
+                    Margin="10"
+                    Padding="20">
+                <StackPanel>
+                    <TextBlock Text="⚠️"/>
+                    <TextBlock Text="المتبقي"
+                               Foreground="White"
+                               Margin="0,10,0,0"/>
+                    <TextBlock Text="800,000"
+                               Foreground="White"
+                               FontSize="22"
+                               FontWeight="Bold"/>
+                </StackPanel>
+            </Border>
+
+        </UniformGrid>
+
+        <!-- الجدول -->
+        <DataGrid Grid.Row="2"
+                  AutoGenerateColumns="False"
+                  CanUserAddRows="False"
+                  Background="White"
+                  BorderThickness="0">
+
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="الرقم الجامعي" Width="*" />
+                <DataGridTextColumn Header="اسم الطالب" Width="2*" />
+                <DataGridTextColumn Header="المبلغ" Width="*" />
+                <DataGridTextColumn Header="الحالة" Width="*" />
+                <DataGridTextColumn Header="تاريخ الدفع" Width="*" />
+            </DataGrid.Columns>
+
+        </DataGrid>
+
+    </Grid>
+</UserControl>

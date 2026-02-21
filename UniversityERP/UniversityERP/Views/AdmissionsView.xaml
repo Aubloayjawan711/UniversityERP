@@ -1,0 +1,61 @@
+﻿<UserControl x:Class="UniversityERP.Views.AdmissionsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+            xmlns:vm="clr-namespace:UniversityERP.ViewModels">
+
+
+    <UserControl.DataContext>
+        <vm:AdmissionsViewModel/>
+    </UserControl.DataContext>
+
+    <Grid Margin="20">
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- العنوان والأزرار -->
+        <StackPanel Orientation="Horizontal" Margin="0,0,0,15">
+
+            <TextBlock Text="القبول والتسجيل"
+                       FontSize="22"
+                       FontWeight="Bold"
+                       VerticalAlignment="Center"/>
+
+            <Button Content="➕ طلب جديد"
+                    Margin="20,0,0,0"
+                    Padding="15,5"
+                    Command="{Binding AddAdmissionCommand}"/>
+
+            <Button Content="✔ قبول"
+                    Margin="10,0,0,0"
+                    Padding="15,5"
+                    Command="{Binding AcceptCommand}"/>
+
+            <Button Content="✖ رفض"
+                    Margin="10,0,0,0"
+                    Padding="15,5"
+                    Command="{Binding RejectCommand}"/>
+
+        </StackPanel>
+
+        <!-- الجدول -->
+        <DataGrid Grid.Row="1"
+                  ItemsSource="{Binding Admissions}"
+                  SelectedItem="{Binding SelectedAdmission}"
+                  AutoGenerateColumns="False"
+                  CanUserAddRows="False">
+
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="الرقم" Binding="{Binding Id}" Width="60"/>
+                <DataGridTextColumn Header="الاسم" Binding="{Binding StudentName}" Width="*"/>
+                <DataGridTextColumn Header="رقم الهوية" Binding="{Binding NationalId}" Width="150"/>
+                <DataGridTextColumn Header="القسم" Binding="{Binding Department}" Width="150"/>
+                <DataGridTextColumn Header="الحالة" Binding="{Binding Status}" Width="120"/>
+            </DataGrid.Columns>
+
+        </DataGrid>
+
+    </Grid>
+</UserControl>

@@ -1,0 +1,39 @@
+﻿<Window x:Class="UniversityERP.Views.AddScheduleWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="إضافة محاضرة"
+        Height="350"
+        Width="400"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize"
+        FlowDirection="RightToLeft">
+
+    <Grid Margin="20">
+
+        <StackPanel Margin="20">
+
+            <TextBlock Text="المادة"/>
+            <TextBox x:Name="CourseNameBox"/>
+
+            <TextBlock Text="الدكتور"/>
+            <TextBox x:Name="DoctorNameBox"/>
+
+            <TextBlock Text="اليوم"/>
+            <TextBox x:Name="DayBox"/>
+
+            <TextBlock Text="الوقت"/>
+            <TextBox x:Name="TimeBox"/>
+
+            <TextBlock Text="القاعة"/>
+            <TextBox x:Name="HallBox"/>
+
+            <Button Content="حفظ"
+            Height="35"
+            Margin="0,15,0,0"
+            Click="Save_Click"/>
+
+        </StackPanel>
+
+
+    </Grid>
+</Window>

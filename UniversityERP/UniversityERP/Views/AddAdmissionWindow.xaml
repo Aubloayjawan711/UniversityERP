@@ -1,0 +1,38 @@
+﻿<Window x:Class="UniversityERP.Views.AddAdmissionWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="clr-namespace:UniversityERP.ViewModels"
+        Title="طلب قبول"
+        Height="300"
+        Width="400"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize">
+
+    <Window.DataContext>
+        <vm:AddAdmissionViewModel/>
+    </Window.DataContext>
+
+    <Grid Margin="20">
+
+        <StackPanel>
+
+            <TextBlock Text="اسم الطالب"/>
+            <TextBox Margin="0,5,0,10"
+                     Text="{Binding StudentName}"/>
+
+            <TextBlock Text="رقم الهوية"/>
+            <TextBox Margin="0,5,0,10"
+                     Text="{Binding NationalId}"/>
+
+            <TextBlock Text="القسم"/>
+            <TextBox Margin="0,5,0,20"
+                     Text="{Binding Department}"/>
+
+            <Button Content="حفظ"
+                    Height="35"
+                    Command="{Binding SaveCommand}"/>
+
+        </StackPanel>
+
+    </Grid>
+</Window>
